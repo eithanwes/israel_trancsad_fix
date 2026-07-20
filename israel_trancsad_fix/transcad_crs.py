@@ -46,5 +46,3 @@ def get_transcad_crs() -> QgsCoordinateReferenceSystem:
     crs = QgsCoordinateReferenceSystem()
     crs.createFromWkt(TRANSCAD_CRS_WKT)
     return crs
-
-

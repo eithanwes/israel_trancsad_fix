@@ -1,6 +1,7 @@
 import processing
 from qgis.core import (
     QgsCoordinateReferenceSystem,
+    QgsProcessing,
     QgsProcessingAlgorithm,
     QgsProcessingParameterFeatureSink,
     QgsProcessingParameterFeatureSource,
@@ -22,38 +23,38 @@ class FixTranscadLayerAlgorithm(QgsProcessingAlgorithm):
         )
 
     def processAlgorithm(self, parameters, context, feedback):
-        # Step 1: reproject to EPSG:4326
+        # Step 1: assign TransCAD Israel TM CRS without reprojecting the coordinates
         step1 = processing.run(
-            "native:reprojectlayer",
+            "native:assignprojection",
             {
                 "INPUT": parameters[self.INPUT],
-                "TARGET_CRS": QgsCoordinateReferenceSystem("EPSG:4326"),
-                "OUTPUT": "memory:",
+                "CRS": get_transcad_crs(),
+                "OUTPUT": QgsProcessing.TEMPORARY_OUTPUT,
             },
             context=context,
             feedback=feedback,
             is_child_algorithm=True,
         )
 
-        # Step 2: reproject from EPSG:4326 to TransCAD Israel TM CRS
+        # Step 2: reproject to EPSG:4326
         step2 = processing.run(
             "native:reprojectlayer",
             {
                 "INPUT": step1["OUTPUT"],
-                "TARGET_CRS": get_transcad_crs(),
-                "OUTPUT": "memory:",
+                "TARGET_CRS": QgsCoordinateReferenceSystem("EPSG:4326"),
+                "OUTPUT": QgsProcessing.TEMPORARY_OUTPUT,
             },
             context=context,
             feedback=feedback,
             is_child_algorithm=True,
         )
 
-        # Step 3: assign EPSG:2039 CRS without reprojecting the coordinates
+        # Step 3: reproject from EPSG:4326 to EPSG:2039
         step3 = processing.run(
-            "native:assignprojection",
+            "native:reprojectlayer",
             {
                 "INPUT": step2["OUTPUT"],
-                "CRS": QgsCoordinateReferenceSystem("EPSG:2039"),
+                "TARGET_CRS": QgsCoordinateReferenceSystem("EPSG:2039"),
                 "OUTPUT": parameters[self.OUTPUT],
             },
             context=context,
