@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 ## [Unreleased]
+- fix Qt6 compatibility: use scoped enum names (`Flag.FlagAdvanced`,
+  `Flag.FastInsert`) flagged by the QGIS plugin repository checker
 
 ## [0.2.0] - 2026-12-14
 - "Fix TransCAD Layer" now picks the shift direction from the input CRS:

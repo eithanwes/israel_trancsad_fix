@@ -40,7 +40,7 @@ def _advanced(
 
         flag = Qgis.ProcessingParameterFlag.Advanced
     except (ImportError, AttributeError):
-        flag = QgsProcessingParameterDefinition.FlagAdvanced
+        flag = QgsProcessingParameterDefinition.Flag.FlagAdvanced
     param.setFlags(param.flags() | flag)
     return param
 
@@ -179,7 +179,7 @@ class FixTranscadLayerAlgorithm(QgsProcessingAlgorithm):
                 break
             if feature.hasGeometry():
                 feature.setGeometry(fix(feature.geometry()))
-            sink.addFeature(feature, QgsFeatureSink.FastInsert)
+            sink.addFeature(feature, QgsFeatureSink.Flag.FastInsert)
             feedback.setProgress(100 * i / total)
 
         feedback.pushInfo(f"Wrote {source.featureCount()} features in {ITM_AUTHID}.")
