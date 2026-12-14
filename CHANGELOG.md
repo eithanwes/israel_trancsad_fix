@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 ## [Unreleased]
+- "Fix TransCAD Layer" now picks the shift direction from the input CRS:
+  forward for lat/lon layers, inverse for projected (EPSG:2039) layers
+- advanced "Shift direction" option to force forward or inverse
+- the log explains the decision and reports the shift in metres
+- layers exported in WGS 84 are now fixed correctly
 
 ## [0.1.4] - 2026-07-20
 - reorder operations for robustness
