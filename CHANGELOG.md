@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 ## [Unreleased]
+
+## [0.2.0] - 2026-12-14
 - "Fix TransCAD Layer" now picks the shift direction from the input CRS:
   forward for lat/lon layers, inverse for projected (EPSG:2039) layers
 - advanced "Shift direction" option to force forward or inverse
@@ -30,8 +32,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 
-[unreleased]: https://https://github.com/eithanwes/israel_trancsad_fix/compare/v0.1.3...HEAD
-[0.1.3]: https://github.com/eithanwes/israel_trancsad_fix/releases/compare/v0.1.2...v0.1.3
-[0.1.2]: https://github.com/eithanwes/israel_trancsad_fix/releases/compare/v0.1.1...v0.1.2
-[0.1.1]: https://github.com/eithanwes/israel_trancsad_fix/releases/compare/v0.1.0...v0.1.1
+[unreleased]: https://github.com/eithanwes/israel_trancsad_fix/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/eithanwes/israel_trancsad_fix/compare/v0.1.4...v0.2.0
+[0.1.4]: https://github.com/eithanwes/israel_trancsad_fix/compare/v0.1.3...v0.1.4
+[0.1.3]: https://github.com/eithanwes/israel_trancsad_fix/compare/v0.1.2...v0.1.3
+[0.1.2]: https://github.com/eithanwes/israel_trancsad_fix/compare/v0.1.1...v0.1.2
+[0.1.1]: https://github.com/eithanwes/israel_trancsad_fix/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/eithanwes/israel_trancsad_fix/releases/tag/v0.1.0
